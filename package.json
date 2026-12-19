@@ -1,0 +1,22 @@
+{
+  "name": "orbit-banner",
+  "version": "1.0.0",
+  "description": "Animated particle-orbit SVG banners for GitHub READMEs. Zero dependencies, deterministic, works as a CLI, a library and a GitHub Action.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": { ".": { "types": "./src/index.d.ts", "default": "./src/index.js" } },
+  "types": "./src/index.d.ts",
+  "bin": { "orbit-banner": "bin/orbit-banner.js" },
+  "files": ["src", "bin", "README.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test",
+    "examples": "node scripts/examples.js"
+  },
+  "engines": { "node": ">=18.3" },
+  "keywords": ["svg", "banner", "readme", "github-profile", "animation", "particles", "generator", "cli", "github-action"],
+  "author": "Ismoil Rahmonov (https://ismoilrahmonov.com)",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/rahmonovme/orbit-banner.git" },
+  "bugs": { "url": "https://github.com/rahmonovme/orbit-banner/issues" },
+  "homepage": "https://github.com/rahmonovme/orbit-banner#readme"
+}

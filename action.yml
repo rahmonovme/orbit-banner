@@ -1,0 +1,34 @@
+name: "orbit-banner"
+description: "Generate an animated particle-orbit SVG banner for your README"
+author: "Ismoil Rahmonov"
+branding: { icon: "aperture", color: "orange" }
+inputs:
+  title: { description: "Main line", required: true }
+  subtitle: { description: "Second line (italic serif)", required: false, default: "" }
+  eyebrow: { description: "Small caps line above the title", required: false, default: "" }
+  meta: { description: "Small caps line at the bottom", required: false, default: "" }
+  theme: { description: "night | aurora | ember | ocean | paper", required: false, default: "night" }
+  shape: { description: "orbit | galaxy | atom | halo", required: false, default: "orbit" }
+  align: { description: "left | center", required: false, default: "left" }
+  width: { description: "Width in px", required: false, default: "1200" }
+  height: { description: "Height in px", required: false, default: "360" }
+  particles: { description: "Particle count (max 2000)", required: false, default: "220" }
+  speed: { description: "Animation speed multiplier", required: false, default: "1" }
+  seed: { description: "Seed: same seed, same banner", required: false, default: "7" }
+  out: { description: "Output path", required: false, default: "banner.svg" }
+runs:
+  using: "composite"
+  steps:
+    - shell: bash
+      env:
+        OB_TITLE: ${{ inputs.title }}
+        OB_SUBTITLE: ${{ inputs.subtitle }}
+        OB_EYEBROW: ${{ inputs.eyebrow }}
+        OB_META: ${{ inputs.meta }}
+      # text inputs travel through env, never through the shell command line
+      run: >
+        node "${{ github.action_path }}/bin/orbit-banner.js"
+        --title "$OB_TITLE" --subtitle "$OB_SUBTITLE" --eyebrow "$OB_EYEBROW" --meta "$OB_META"
+        --theme "${{ inputs.theme }}" --shape "${{ inputs.shape }}" --align "${{ inputs.align }}"
+        --width "${{ inputs.width }}" --height "${{ inputs.height }}" --particles "${{ inputs.particles }}"
+        --speed "${{ inputs.speed }}" --seed "${{ inputs.seed }}" --out "${{ inputs.out }}"

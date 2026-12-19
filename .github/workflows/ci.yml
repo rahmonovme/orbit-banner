@@ -1,0 +1,27 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ matrix.node }}" }
+      - run: npm test
+      - name: Examples are up to date
+        if: matrix.os == 'ubuntu-latest' && matrix.node == 22
+        run: npm run examples && git diff --exit-code examples
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with: { title: "Action smoke test", subtitle: "it works", out: "smoke.svg" }
+      - run: test -s smoke.svg && head -c 120 smoke.svg
